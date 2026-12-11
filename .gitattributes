@@ -1,0 +1,15 @@
+# Нормализация переводов строк: в репозитории — LF, на диске Windows — как удобно.
+* text=auto eol=lf
+
+# Windows-скрипты должны остаться с CRLF, иначе cmd может ругаться
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Бинарные файлы — без обработки
+*.png binary
+*.jpg binary
+*.gif binary
+*.bin binary
+*.a binary
+*.pdf binary
