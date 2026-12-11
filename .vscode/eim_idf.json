@@ -1,0 +1,16 @@
+{
+    "gitPath": "C:/Program Files/Git/cmd/git.exe",
+    "idfInstalled": [
+        {
+            "activationScript": "C:/esp/projects/VSC_EZZ_CROW_disp_5_7/tools/idf553_activate.ps1",
+            "id": "esp-idf-v553-local",
+            "idfToolsPath": "C:/Users/danik/.espressif",
+            "name": "v5.5.3",
+            "path": "C:/esp/v5.5.3/esp-idf",
+            "python": "C:/Users/danik/.espressif/python_env/idf5.5_py3.13_env/Scripts/python.exe",
+            "version": "5.5.3"
+        }
+    ],
+    "idfSelectedId": "esp-idf-v553-local",
+    "version": "2.0"
+}

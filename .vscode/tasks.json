@@ -1,0 +1,107 @@
+{
+    // Задачи VS Code, не зависящие от состояния расширения ESP-IDF.
+    // Самая важная — "ESP-IDF: build": она же запускается по Ctrl+Shift+B.
+    // Все задачи идут через build.bat, который активирует ESP-IDF 5.5.3
+    // (C:\esp\v5.5.3\esp-idf\export.bat) — то же окружение, что у flash.bat.
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "ESP-IDF: build",
+            "detail": "idf.py build в окружении ESP-IDF 5.5.3",
+            "type": "shell",
+            "command": "${workspaceFolder}/build.bat",
+            "args": [
+                "build"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            }
+        },
+        {
+            "label": "ESP-IDF: flash (COM6)",
+            "detail": "Сборка и прошивка через COM6",
+            "type": "shell",
+            "command": "${workspaceFolder}/build.bat",
+            "args": [
+                "flash"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            }
+        },
+        {
+            "label": "ESP-IDF: monitor (COM6)",
+            "type": "shell",
+            "command": "${workspaceFolder}/build.bat",
+            "args": [
+                "monitor"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            }
+        },
+        {
+            "label": "ESP-IDF: flash + monitor (COM6)",
+            "type": "shell",
+            "command": "${workspaceFolder}/build.bat",
+            "args": [
+                "flash-monitor"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            }
+        },
+        {
+            "label": "ESP-IDF: menuconfig (панель 5\"/7\", LVGL)",
+            "type": "shell",
+            "command": "${workspaceFolder}/build.bat",
+            "args": [
+                "menuconfig"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "focus": true
+            }
+        },
+        {
+            // Быстрое восстановление build/compile_commands.json после удаления
+            // каталога build (нужен IntelliSense). Полная сборка не выполняется.
+            "label": "ESP-IDF: reconfigure (восстановить compile_commands.json)",
+            "type": "shell",
+            "command": "${workspaceFolder}/build.bat",
+            "args": [
+                "reconfigure"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            }
+        },
+        {
+            "label": "ESP-IDF: fullclean",
+            "type": "shell",
+            "command": "${workspaceFolder}/build.bat",
+            "args": [
+                "fullclean"
+            ],
+            "problemMatcher": []
+        }
+    ]
+}

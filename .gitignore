@@ -1,0 +1,43 @@
+# Сборка ESP-IDF
+build/
+build_*/
+managed_components/
+sdkconfig.old
+
+# Временные скрипты/логи диагностики
+_mon.bat
+_*.txt
+_dbg/
+
+# Артефакты компиляции
+*.o
+*.a
+*.bin
+*.elf
+*.map
+flasher_args.json
+compile_commands.json
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+
+# Python
+__pycache__/
+*.pyc
+
+# Редакторы / ОС
+.vscode/*
+# настройки ESP-IDF (версия IDF, toolsPath), список установок и задачи
+# сборки должны быть в репозитории: от них зависит, чем и как собирается проект
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/eim_idf.json
+!.vscode/c_cpp_properties.json
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+*.swp

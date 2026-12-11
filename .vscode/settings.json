@@ -1,0 +1,38 @@
+{
+    // Проект собирается ESP-IDF 5.5.3 с тулчейном из C:\Users\danik\.espressif.
+    // Именно эту версию использует flash.bat и build.bat.
+    //
+    // idf.eimIdfJsonPath подсовывает расширению ESP-IDF собственный список
+    // установок (только 5.5.3 с правильным Python и IDF_TOOLS_PATH).
+    // Без него расширение берёт C:\Espressif\tools\eim_idf.json, где
+    // активна установка 6.0.1 с GCC 15.2 (падает на esp_lcd_panel_rgb.c)
+    // и с чужим IDF_TOOLS_PATH.
+    "idf.eimIdfJsonPath": "C:\\esp\\projects\\VSC_EZZ_CROW_disp_5_7\\.vscode\\eim_idf.json",
+    "idf.currentSetup": "C:\\esp\\v5.5.3\\esp-idf",
+    "idf.customExtraVars": {
+        "IDF_PATH": "C:\\esp\\v5.5.3\\esp-idf",
+        "IDF_TOOLS_PATH": "C:\\Users\\danik\\.espressif",
+        // В системе включён SOCKS-прокси (реестр Windows, ProxyEnable=1).
+        // Менеджер компонентов ESP-IDF ходит в сеть за метаданными пакетов,
+        // и python без PySocks падает с
+        //   "ERROR: HTTP request error Missing dependencies for SOCKS support."
+        // Отключаем прокси для сборки: components-file.espressif.com
+        // отвечает напрямую (проверено, HTTP 200).
+        "no_proxy": "*",
+        "NO_PROXY": "*"
+    },
+    "idf.flashType": "UART",
+    "idf.openOcdConfigs": [
+        "board/esp32s3-builtin.cfg"
+    ],
+    "C_Cpp.intelliSenseEngine": "default",
+    "C_Cpp.default.compileCommands": "${workspaceFolder}/build/compile_commands.json",
+    "idf.port": "COM11",
+    "idf.monitorPort": "COM11",
+    "clangd.path": "C:\\Espressif\\tools\\esp-clang\\esp-19.1.2_20250312\\esp-clang\\bin\\clangd.exe",
+    "clangd.arguments": [
+      "--background-index",
+      "--query-driver=**",
+      "--compile-commands-dir=c:\\esp\\projects\\VSC_EZZ_CROW_disp_5_7\\build"
+    ]
+}

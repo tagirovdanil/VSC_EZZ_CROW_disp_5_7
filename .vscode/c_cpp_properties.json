@@ -1,0 +1,28 @@
+{
+    // Конфигурация C/C++ IntelliSense для ESP-IDF 5.5.3 (esp32s3).
+    //
+    // Единственный источник include-путей и define-ов — база компиляции,
+    // которую CMake создаёт при configure:
+    //   build/compile_commands.json
+    // (в корневом CMakeLists.txt стоит set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+    //  до project(), поэтому файл появляется уже на этапе configure —
+    //  достаточно задачи "ESP-IDF: reconfigure", полная сборка не нужна).
+    //
+    // Если каталог build удалён, файла нет и IntelliSense начинает ругаться
+    // «не удается открыть источник файл "string.h" / "stdbool.h" / "math.h" /
+    // "lv_conf.h"». Это НЕ ошибка сборки: idf.py build при этом проходит.
+    // Лечение:
+    //   1) задача "ESP-IDF: reconfigure" (или Ctrl+Shift+B);
+    //   2) Ctrl+Shift+P → "C/C++: Reset IntelliSense Database";
+    //   3) при необходимости — "Developer: Reload Window".
+    "configurations": [
+        {
+            "name": "ESP-IDF 5.5.3 (esp32s3)",
+            "compileCommands": "${workspaceFolder}/build/compile_commands.json",
+            "cStandard": "c17",
+            "cppStandard": "c++17",
+            "intelliSenseMode": "windows-gcc-x64"
+        }
+    ],
+    "version": 4
+}

@@ -1,0 +1,97 @@
+# VSC_EZZ_CROW_disp_5_7 — базовые настройки платы CrowPanel (ESP32-S3)
+
+# Цель и флеш (как в рабочем проекте crowpanel_SLS: DIO@80 МГц)
+CONFIG_IDF_TARGET="esp32s3"
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+
+# 240 МГц: быстрее memcpy в bounce-ISR и отрисовка LVGL
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+
+# Bounce-буфер: 10 строк (чанк 16 КБ). Проверено на железе: 20 и 40 строк дают
+# underrun'ы — bounce-ISR не успевает скопировать 32/64 КБ из PSRAM за время
+# передачи чанка, картинка дёргается. На 10 строках копирование короткое
+# и укладывается всегда. НЕ УВЕЛИЧИВАТЬ (см. README, раздел «ЭТАЛОН»).
+CONFIG_BSP_LCD_BOUNCE_LINES=10
+
+# ------------------------------------------------------------
+#  ВЫБОР МОДЕЛИ ДИСПЛЕЯ
+#
+#  Меняется ТОЛЬКО распиновка/тайминги RGB-панели в
+#  components/bsp/include/bsp_pins.h (разрешение у обеих 800x480).
+#  Код драйвера и UI от выбора не зависят.
+#
+#  Как переключить: idf.py menuconfig -> "CrowPanel SLS (BSP)"
+#  -> "Модель дисплея" (или правый клик по sdkconfig в VS Code:
+#  "ESP-IDF: SDK Configuration editor (menuconfig)").
+#
+#  По умолчанию Kconfig берёт 5". Для 7" раскомментируйте строку
+#  ниже И удалите sdkconfig (или повторите выбор в menuconfig) —
+#  sdkconfig.defaults не перекрывает уже существующий sdkconfig.
+#
+#  Если изображение/тач «вверх ногами» — там же включите
+#  CONFIG_BSP_LCD_FLIP_180 (одна опция на обе модели).
+# ------------------------------------------------------------
+CONFIG_BSP_LCD_PANEL_7INCH=y
+
+# Своя таблица разделов (partitions.csv в корне проекта)
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+# Задача app_main: LVGL 9 (lv_init + создание дисплея/индева) не влезает
+# в дефолтные 3584 Б при -Og. Сам UI создаётся в отдельной задаче BSP
+# (CONFIG_BSP_LVGL_TASK_STACK), но и main нужен запас.
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+
+# PSRAM: OCT, 80 МГц (кадровый буфер RGB живёт в PSRAM)
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_OCT=y
+CONFIG_SPIRAM_SPEED_80M=y
+CONFIG_SPIRAM_BOOT_HW_INIT=y
+CONFIG_SPIRAM_USE_MALLOC=y
+CONFIG_FREERTOS_TASK_CREATE_ALLOW_EXT_MEM=y
+
+
+# RGB LCD: перезапуск передачи по VSYNC ВКЛЮЧЁН — он держит DMA в синхронизме
+# с панелью (без него кадр со временем уходит в рассинхрон: наблюдали чёрный
+# экран после ~16 минут работы).
+#
+# Чтобы перезапуск не давал сдвига картинки, в esp_lcd_panel_rgb.c сделана
+# локальная правка: при перезапуске позиция bounce всегда сбрасывается в 0 и
+# оба bounce-буфера заполняются заново с первого чанка кадра (оригинал файла —
+# esp_lcd_panel_rgb.c.orig). Плюс в проверке недобора добавлен допуск в 2 чанка.
+# Рестарт DMA по VSYNC держит передачу в фазе с панелью. Работает корректно
+# ТОЛЬКО если vsync_front_porch достаточно велик: при BSP_LCD_VSYNC_FP = 13
+# (см. bsp_pins.h) окно до активной области ~800 мкс и ISR успевает.
+# С vfp = 1 рестарт попадал в активную область — картинка сдвигалась на
+# пол-экрана, особенно при касаниях.
+CONFIG_LCD_RGB_RESTART_IN_VSYNC=y
+# ISR обработчики RGB-панели (EOF/VSYNC) в IRAM: реагируют даже когда кэш
+# занят отрисовкой в PSRAM — меньше сдвигов кадра в bounce-режиме.
+CONFIG_LCD_RGB_ISR_IRAM_SAFE=y
+
+# LVGL: 16 бит на пиксель, пул 64 КБ (32 КБ мало даже для одного экрана),
+# шрифты, которые обычно нужны интерфейсу (Montserrat 14 включён всегда).
+CONFIG_LV_COLOR_DEPTH_16=y
+CONFIG_LV_MEM_SIZE_KILOBYTES=64
+# Период сборки кадра LVGL. Кадр панели при pclk 10 МГц:
+# (800+48+40+40) * (480+31+13+13) / 10 МГц ≈ 49.8 мс. LVGL настраиваем чуть
+# чаще (41 мс) — главное не поднимать нагрузку на PSRAM.
+CONFIG_LV_DEF_REFR_PERIOD=41
+CONFIG_LV_FONT_MONTSERRAT_20=y
+CONFIG_LV_FONT_MONTSERRAT_28=y
+
+# ------------------------------------------------------------
+#  ЛОГИ
+#
+#  ВАЖНО: уровень INFO, а НЕ DEBUG. ESP_LOGD в пути отрисовки уходит
+#  в UART на 115200 (~4-5 мс на строку) и сам вызывает подёргивания кадра.
+#  Для разовой отладки можно поднять до DEBUG, но перед прошивкой вернуть.
+#
+#  Перф-монитор LVGL выключен: он держит служебный label и мешает понять,
+#  кто перерисовывает экран.
+# ------------------------------------------------------------
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y
+CONFIG_LOG_MAXIMUM_LEVEL_INFO=y
+CONFIG_LV_USE_LOG=y
+CONFIG_LV_LOG_LEVEL_WARN=y
+CONFIG_LV_LOG_PRINTF=y

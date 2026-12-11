@@ -1,0 +1,68 @@
+menu "CrowPanel SLS (BSP)"
+
+    choice BSP_LCD_PANEL
+        prompt "Модель дисплея"
+        default BSP_LCD_PANEL_5INCH
+        help
+            Выбор панели: распиновка и тайминги RGB подставляются
+            автоматически из bsp_pins.h.
+
+        config BSP_LCD_PANEL_5INCH
+            bool "5\" RGB ST7262 (800x480)"
+
+        config BSP_LCD_PANEL_7INCH
+            bool "7\" RGB EK9716BD3 / EK73002ACGB (800x480)"
+    endchoice
+
+    config BSP_LCD_FLIP_180
+        bool "Повернуть изображение на 180 градусов"
+        default n
+        help
+            Зеркалит кадр на уровне RGB-панели и инвертирует
+            координаты тача. Полезно, если панель стоит "вверх ногами".
+
+    config BSP_LCD_STARTUP_DELAY_MS
+        int "Пауза перед инициализацией панели, мс"
+        default 500
+        range 0 5000
+        help
+            Время на выход блока питания и самой панели на режим.
+            Если при старте видны артефакты — увеличьте.
+
+    config BSP_LCD_BACKLIGHT_DELAY_MS
+        int "Пауза перед включением подсветки, мс"
+        default 80
+        range 0 2000
+        help
+            Подсветка включается после первого отрисованного кадра,
+            чтобы не показывать мусор из неинициализированного фреймбуфера.
+
+    config BSP_LCD_BOUNCE_LINES
+        int "Строк bounce-буфера RGB"
+        default 20
+        range 4 100
+        help
+            RGB-панель не может тянуть DMA напрямую из PSRAM на этой плате:
+            с фреймбуфером в PSRAM и без bounce-буфера экран покрывается
+            артефактами (DMA не успевает читать PSRAM, пока CPU в неё рисует).
+            Bounce-буфер лежит во внутренней RAM и читает фреймбуфер через
+            кэш (данные всегда согласованы), а DMA работает с быстрой
+            внутренней памятью. Меньше строк — меньше ОЗУ, но больше
+            прерываний на кадр.
+
+    config BSP_LVGL_TASK_STACK
+        int "Стек задачи LVGL, байт"
+        default 16384
+        range 4096 65536
+
+    config BSP_LVGL_TASK_PRIO
+        int "Приоритет задачи LVGL"
+        default 5
+        range 1 20
+
+    config BSP_LVGL_TASK_CORE
+        int "Ядро задачи LVGL"
+        default 1
+        range 0 1
+
+endmenu
