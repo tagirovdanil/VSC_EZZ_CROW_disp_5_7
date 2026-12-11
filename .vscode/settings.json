@@ -7,7 +7,7 @@
     // Без него расширение берёт C:\Espressif\tools\eim_idf.json, где
     // активна установка 6.0.1 с GCC 15.2 (падает на esp_lcd_panel_rgb.c)
     // и с чужим IDF_TOOLS_PATH.
-    "idf.eimIdfJsonPath": "C:\\esp\\projects\\VSC_EZZ_CROW_disp_5_7\\.vscode\\eim_idf.json",
+    "idf.eimIdfJsonPath": "C:\\esp\\projects\\GIDRO_KONTR_UI\\.vscode\\eim_idf.json",
     "idf.currentSetup": "C:\\esp\\v5.5.3\\esp-idf",
     "idf.customExtraVars": {
         "IDF_PATH": "C:\\esp\\v5.5.3\\esp-idf",
@@ -33,6 +33,6 @@
     "clangd.arguments": [
       "--background-index",
       "--query-driver=**",
-      "--compile-commands-dir=c:\\esp\\projects\\VSC_EZZ_CROW_disp_5_7\\build"
+      "--compile-commands-dir=c:\\esp\\projects\\GIDRO_KONTR_UI\\build"
     ]
 }

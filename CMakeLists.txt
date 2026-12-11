@@ -1,4 +1,6 @@
-# Проект: VSC_EZZ_CROW_disp_5_7
+# Проект: GIDRO_KONTR_UI
+# (CrowPanel 7" ESP32-S3 + UI из EEZ Studio; BSP-часть перенесена из
+#  проверенного проекта VSC_EZZ_CROW_disp_5_7 — см. README, раздел «ЭТАЛОН»)
 # Панель CrowPanel (ESP32-S3, RGB 800x480, тач GT911) + UI из EEZ Studio.
 cmake_minimum_required(VERSION 3.16)
 
@@ -38,4 +40,4 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 
-project(VSC_EZZ_CROW_disp_5_7)
+project(GIDRO_KONTR_UI)

@@ -2,7 +2,7 @@
     "gitPath": "C:/Program Files/Git/cmd/git.exe",
     "idfInstalled": [
         {
-            "activationScript": "C:/esp/projects/VSC_EZZ_CROW_disp_5_7/tools/idf553_activate.ps1",
+            "activationScript": "C:/esp/projects/GIDRO_KONTR_UI/tools/idf553_activate.ps1",
             "id": "esp-idf-v553-local",
             "idfToolsPath": "C:/Users/danik/.espressif",
             "name": "v5.5.3",
